@@ -329,7 +329,7 @@ jobs:
 
       - name: Delete the existing pre-release (if present)
         run: |
-          TAG=dev-build
+          TAG=dev
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release delete "$TAG" --cleanup-tag --yes --repo "$GITHUB_REPOSITORY"
           else
@@ -354,4 +354,4 @@ jobs:
           name: Development build
           prerelease: true
           removeArtifacts: true
-          tag: dev-build
+          tag: dev
